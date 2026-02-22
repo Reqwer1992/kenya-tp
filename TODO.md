@@ -68,13 +68,13 @@ Research safety concerns, common risks, travel insurance recommendations, and em
 
 ### Steps
 
-- [ ] **Research**: Investigate safety risks (health, crime, wildlife, scams, regions to avoid), recommended travel insurance coverage (medical evacuation, safari-specific), March-specific conditions (weather, long rains, wildlife, tourism season), and emergency contacts (embassy, hospitals, police). Document findings with source links in `ai/research-phase3.md`
-- [ ] **Verify plan**: Review research from `ai/research-phase3.md` and verify that the steps below are correct and complete. Adjust if needed.
-- [ ] **Document risks and safety**: Summarize health risks, crime avoidance, wildlife safety, regional advisories
-- [ ] **Document travel insurance**: Recommended coverage types, providers, and what to look for (medical evacuation, safari-specific coverage)
-- [ ] **Document emergency info**: Nearest Latvian/EU embassy or consulate, emergency numbers (police, ambulance), hospitals in major areas
-- [ ] **Document March considerations**: Summarize weather patterns, rainfall expectations, wildlife viewing, crowd levels, and pricing in March
-- [ ] **Update README.md**: Add risks/safety, insurance, emergencies, and March considerations sections
+- [x] **Research**: Investigate safety risks (health, crime, wildlife, scams, regions to avoid), recommended travel insurance coverage (medical evacuation, safari-specific), March-specific conditions (weather, long rains, wildlife, tourism season), and emergency contacts (embassy, hospitals, police). Document findings with source links in `ai/research-phase3.md`
+- [x] **Verify plan**: Review research from `ai/research-phase3.md` and verify that the steps below are correct and complete. Adjust if needed.
+- [x] **Document risks and safety**: Summarize health risks, crime avoidance, wildlife safety, regional advisories
+- [x] **Document travel insurance**: Recommended coverage types, providers, and what to look for (medical evacuation, safari-specific coverage)
+- [x] **Document emergency info**: Nearest Latvian/EU embassy or consulate, emergency numbers (police, ambulance), hospitals in major areas
+- [x] **Document March considerations**: Summarize weather patterns, rainfall expectations, wildlife viewing, crowd levels, and pricing in March
+- [x] **Update README.md**: Add risks/safety, insurance, emergencies, and March considerations sections
 - [ ] **Push to git**: Commit and push all Phase 3 changes
 - [ ] **Manual verification**: User verifies Phase 3 results
 

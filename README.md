@@ -273,3 +273,232 @@ Reputable companies: Easy Coach, Dreamline, Modern Coast, Mash Poa. Nairobi–Mo
 - [BuuPass — Bus Booking](https://buupass.com/)
 - [Rough Guides — Getting Around Kenya](https://www.roughguides.com/kenya/getting-around/)
 - [Masai Mara Flights Guide](https://maramasai.com/nairobi-to-masai-mara-flights/)
+
+---
+
+## Risks & Safety
+
+### Health Risks
+
+#### Malaria
+
+Kenya is malaria-endemic — risk exists in most areas below 2,500m. **Antimalarial prophylaxis is strongly recommended.**
+
+| Risk Level | Areas |
+|---|---|
+| **High** | Coast (Mombasa, Diani, Malindi, Lamu), Western Kenya, Lake Victoria region |
+| **Moderate** | Masai Mara, Amboseli, Tsavo, Samburu |
+| **Low/None** | Nairobi (above 1,600m), central highlands above 2,500m |
+
+**Prevention:** Malarone, Doxycycline, or Mefloquine (consult travel clinic). DEET repellent (30–50%), long sleeves at dusk/dawn, treated mosquito nets. March = transition to wet season — mosquito populations increase.
+
+#### Other Health Precautions
+
+- **Do NOT drink tap water** — bottled/purified only; avoid ice in drinks outside upmarket establishments
+- **Sun protection** — equatorial UV is intense; SPF 50+, hat, hydration
+- **Typhoid** vaccine recommended (waterborne risk)
+- **Rabies** pre-exposure vaccine recommended for rural areas
+- **Do not swim in fresh water** (lakes/rivers) — bilharzia risk
+
+Visit a travel health clinic **6–8 weeks** before departure for vaccinations and malaria prescription.
+
+### Crime Avoidance
+
+| Precaution | Detail |
+|---|---|
+| **Don't walk after dark** | Use Uber/Bolt everywhere after sunset |
+| **Keep valuables hidden** | No visible jewellery, phones, or cameras in urban areas |
+| **Lock vehicle doors** | Windows closed in traffic; don't leave bags visible |
+| **Avoid high-risk areas** | Nairobi: Eastleigh, Kibera, River Road at night, Airport South Rd, Jogoo Rd. Mombasa: Old Town at night, isolated beaches |
+| **Use ATMs in malls** | Avoid standalone street ATMs |
+| **Book reputable safaris** | Use [KATO](https://katokenya.org/)-registered operators only |
+| **Ignore "friendly" strangers** | Gem scams, fake charity collectors, fake police — don't engage |
+| **If robbed, don't resist** | Hand over belongings; your safety > possessions |
+
+### Wildlife Safety
+
+- **Never exit the vehicle** during game drives (except at designated spots)
+- Stay on designated tracks; minimum 25m from animals
+- **Do not feed animals** — illegal and dangerous
+- In camp: zip tents closed, use a torch at night, never walk unaccompanied after dark
+- Most dangerous animals: hippo (do not get between hippo and water), crocodile (stay away from water edges), elephant (never block their path), buffalo, lion
+
+### Regions to Avoid
+
+The **UK FCDO advises against all travel** to:
+
+| Area | Reason |
+|---|---|
+| Mandera County | Terrorism, kidnapping |
+| Wajir County (Tarbaj, Wajir East) | Al-Shabaab activity |
+| Within 60 km of Kenya-Somalia border | Terrorism, military operations |
+| Garissa County (except Garissa Town) | Terrorism |
+| Lamu County mainland (Lamu Island & Manda Island are OK) | Terrorism, kidnapping |
+
+**Terrorism risk:** Al-Shabaab is the primary threat. Past attacks include Westgate Mall (2013), Garissa University (2015), DusitD2 Hotel (2019). Be vigilant in malls, hotels, transport hubs, and crowded places.
+
+### Risks & Safety — Sources
+
+- [GOV.UK — Kenya Safety and Security](https://www.gov.uk/foreign-travel-advice/kenya/safety-and-security)
+- [GOV.UK — Kenya Regional Risks](https://www.gov.uk/foreign-travel-advice/kenya/regional-risks)
+- [US State Department — Kenya Travel Advisory](https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/kenya-travel-advisory.html)
+- [CDC — Kenya Traveler Health](https://wwwnc.cdc.gov/travel/destinations/traveler/none/kenya)
+- [TravelHealthPro — Kenya](https://travelhealthpro.org.uk/country/117/kenya)
+- [KATO — Kenya Association of Tour Operators](https://katokenya.org/)
+
+---
+
+## Travel Insurance
+
+### Recommended Coverage
+
+| Coverage | Minimum | Notes |
+|---|---|---|
+| **Emergency Medical** | $100,000 (ideally $250K+) | Private hospitals in Nairobi charge Western-level prices |
+| **Medical Evacuation** | $250,000 | Air evacuation from remote safari areas: $10K–50K+ |
+| **Repatriation** | Unlimited | Return to Latvia if seriously ill |
+| **Trip Cancellation** | Trip cost value | Illness, family emergency |
+| **Safari/Adventure** | Explicitly included | Standard policies may exclude safari activities |
+
+**Key things to check:** Safari/game drive coverage included, hot air balloon coverage (if planning one), helicopter evacuation (not just road ambulance), no terrorism exclusion, repatriation to Latvia specifically.
+
+### AMREF Flying Doctors
+
+Africa's premier aeromedical evacuation service, operating 24/7 from Wilson Airport, Nairobi.
+
+| Plan | Coverage | Price (30 days) |
+|---|---|---|
+| **Maisha Bronze** | Kenya only | ~USD 7 |
+| **Maisha Silver** | Kenya + Tanzania | ~USD 11 |
+| **Maisha Gold** | East Africa (6 countries) | ~USD 40 |
+
+Covers emergency air ambulance evacuation + first 24h hospital care. **NOT a replacement for travel insurance** — you need both.
+
+**Emergency:** +254 20 699 2299 | WhatsApp: +254 115 842 786 | [flydoc.org](https://flydoc.org/)
+
+### Insurance Providers
+
+| Provider | Features |
+|---|---|
+| [World Nomads](https://www.worldnomads.com/) | 200+ adventure activities; $125K–250K medical |
+| [SafetyWing](https://safetywing.com/) | Subscription-based; affordable |
+| [Squaremouth](https://www.squaremouth.com/) | Comparison site — 100+ plans from 20+ providers |
+
+**Estimated cost:** $50–100 basic, $100–500 comprehensive with safari (2-week trip).
+
+### Travel Insurance — Sources
+
+- [AMREF Flying Doctors](https://flydoc.org/)
+- [AMREF — Maisha Plan](https://flydoc.org/maisha-plan/)
+- [Safari Ventures — Safari Travel Insurance Guide](https://www.safariventures.com/african-safari-travel-insurance/)
+- [World Nomads — Safari Insurance](https://www.worldnomads.com/usa/travel-insurance/activities/safari)
+- [Squaremouth — Kenya Travel Insurance](https://www.squaremouth.com/resources/destinations/kenya)
+
+---
+
+## Emergency Contacts
+
+### Emergency Numbers
+
+| Service | Number |
+|---|---|
+| **Police / Fire / Ambulance** | **999** (also 112, 911) |
+| **Kenya Red Cross Ambulance** | **1199** (toll-free) or 0700 395 395 |
+| **St. John Ambulance** | 0721 225285 |
+| **AMREF Flying Doctors** | +254 20 699 2299 |
+| **AMREF WhatsApp** | +254 115 842 786 |
+
+### Latvian Consular Assistance
+
+Latvia has **no embassy in Kenya**. Under EU law, any EU embassy can provide emergency consular assistance.
+
+| Contact | Details |
+|---|---|
+| **Latvian Embassy (Cairo)** | +20 2 2738 4188 · embassy.egypt@mfa.gov.lv |
+| **German Embassy (Nairobi)** | Riverside Drive 113 · [nairobi.diplo.de](https://nairobi.diplo.de/) |
+| **French Embassy (Nairobi)** | Peponi Gardens, off Peponi Road |
+| **Italian Embassy (Nairobi)** | United Nations Crescent, Gigiri |
+| **Netherlands Embassy (Nairobi)** | Riverside Lane, off Riverside Drive |
+
+Any of these can issue an **EU Emergency Travel Document** if your passport is lost/stolen.
+
+### Hospitals
+
+**Nairobi:**
+- **Nairobi Hospital** — Argwings Kodhek Rd — +254 703 082 000
+- **Aga Khan University Hospital** — 3rd Parklands Ave — +254 20 366 2000
+
+**Mombasa:**
+- **Aga Khan Hospital Mombasa** — Vanga Rd, Kizingo — 041-5051000
+
+### Lost Passport Procedure
+
+1. File **police report** immediately
+2. Visit nearest **EU embassy in Nairobi** (Germany, France, Italy, or Netherlands)
+3. Apply for **EU Emergency Travel Document**
+4. Call **Latvian Embassy in Cairo** (+20 2 2738 4188)
+5. Contact **travel insurance** provider
+
+**Tip:** Keep a photocopy separate from your passport and store a digital scan in the cloud.
+
+### Emergency Contacts — Sources
+
+- [Latvian Embassy Cairo](https://www2.mfa.gov.lv/en/egypt)
+- [EEAS — EU Emergency Travel Document](https://www.eeas.europa.eu/eeas/new-eu-emergency-travel-document_en)
+- [Nairobi City County — Emergency Numbers](https://nairobi.go.ke/official-emergency-numbers)
+- [Nairobi Hospital](https://www.nairobihospital.org/)
+- [Aga Khan University Hospital](https://hospitals.aku.edu/nairobi/Pages/default.aspx)
+
+---
+
+## March-Specific Considerations
+
+### Weather in Early March
+
+Early March is at the **tail end of the dry season** — the long rains (March–May) typically don't start in earnest until mid-to-late March, with April being the wettest month.
+
+| Region | Day High | Night Low |
+|---|---|---|
+| Nairobi | ~26°C | ~14°C |
+| Masai Mara | ~28°C | ~15°C |
+| Mombasa / Coast | ~32°C | ~25°C |
+| Amboseli | ~30°C | ~15°C |
+| Tsavo | ~32–35°C | ~20°C |
+| Samburu | ~34°C | ~18°C |
+
+Kenya Met Dept MAM 2026 forecast: near- to above-average rainfall over highlands; below-average at coast; warmer than average overall. Most heavy rainfall expected in **April**, not early March.
+
+### Wildlife Viewing
+
+- Great Migration herds are in the **southern Serengeti (Tanzania)** in March — NOT in Kenya's Masai Mara (they arrive July–October)
+- **Excellent for resident wildlife**: calving season for buffalo, zebra, impala — attracts predators
+- **Outstanding predator viewing** — lions, cheetahs, leopards hunting young animals
+- **Best birding season** — European migratory birds still present + residents in breeding plumage
+- Fewer vehicles in parks = more intimate encounters
+
+### Crowds & Pricing
+
+- Early March = **shoulder season** — significantly fewer tourists than peak (July–October)
+- Lodge/camp prices **25–50% lower** than peak season
+- Less need to book far in advance (still recommended)
+- Park entry fees unchanged year-round
+
+### Best Parks for Early March
+
+| Park | Rating | Why |
+|---|---|---|
+| **Masai Mara** | Excellent | Resident wildlife, predators, few tourists |
+| **Amboseli** | Excellent | Elephants + Kilimanjaro, calving season |
+| **Samburu** | Excellent | Semi-arid (less rain), unique "Special Five" |
+| **Lake Naivasha** | Good | Year-round access, great birding |
+| **Lake Nakuru** | Good | Rhino sanctuary, birdlife |
+
+**Challenging in March:** Aberdare (very muddy), Mount Kenya (wet trails), Tsavo West (some tracks impassable).
+
+### March Considerations — Sources
+
+- [Kenya Met Dept — MAM 2026 Forecast](https://meteo.go.ke/documents/2537/March-April-May_MAM_2026_Seasonal_Weather_Forecast.pdf)
+- [Rough Guides — Kenya in March](https://www.roughguides.com/kenya/when-to-go/march/)
+- [Safari Bookings — Kenya Climate](https://www.safaribookings.com/kenya/climate)
+- [Safari Bookings — Best Time for Masai Mara](https://www.safaribookings.com/masai-mara/best-time)
+- [Travel Beyond — Kenya Shoulder Season](https://travelbeyond.com/kenya-shoulder-season/)
