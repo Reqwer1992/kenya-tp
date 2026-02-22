@@ -51,11 +51,11 @@ Research and document everything needed to drive in Kenya with a Latvian driving
 
 ### Steps
 
-- [ ] **Research**: Investigate driving in Kenya — licence requirements for Latvian/EU citizens, International Driving Permit (IDP), road conditions, rental car options, insurance, driving rules, domestic flights (e.g., Wilson Airport to Masai Mara), matatus, Uber/Bolt availability. Document findings with source links in `ai/research-phase2.md`
-- [ ] **Verify plan**: Review research from `ai/research-phase2.md` and verify that the steps below are correct and complete. Adjust if needed.
-- [ ] **Document driving requirements**: Summarize IDP needs, licence validity, rental process, insurance, and driving tips (left-hand traffic, road conditions)
-- [ ] **Document internal transport options**: Summarize domestic flights, bus/matatu networks, ride-hailing apps, and when to use each
-- [ ] **Update README.md**: Add driving and internal transport sections
+- [x] **Research**: Investigate driving in Kenya — licence requirements for Latvian/EU citizens, International Driving Permit (IDP), road conditions, rental car options, insurance, driving rules, domestic flights (e.g., Wilson Airport to Masai Mara), matatus, Uber/Bolt availability. Document findings with source links in `ai/research-phase2.md`
+- [x] **Verify plan**: Review research from `ai/research-phase2.md` and verify that the steps below are correct and complete. Adjust if needed.
+- [x] **Document driving requirements**: Summarize IDP needs, licence validity, rental process, insurance, and driving tips (left-hand traffic, road conditions)
+- [x] **Document internal transport options**: Summarize domestic flights, bus/matatu networks, ride-hailing apps, and when to use each
+- [x] **Update README.md**: Add driving and internal transport sections
 - [ ] **Push to git**: Commit and push all Phase 2 changes
 - [ ] **Manual verification**: User verifies Phase 2 results
 
