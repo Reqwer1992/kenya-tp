@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kenya Trip Itinerary — March 2026</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #1a1a2e; color: #eee; }
+
+  header {
+    background: #16213e;
+    padding: 16px 24px 0;
+    border-bottom: 2px solid #0f3460;
+  }
+  header h1 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 14px;
+    color: #e0e0e0;
+  }
+  header h1 span { color: #e94560; }
+
+  .tabs {
+    display: flex;
+    gap: 4px;
+  }
+  .tab {
+    padding: 10px 20px;
+    background: #0f3460;
+    border: none;
+    border-radius: 8px 8px 0 0;
+    color: #8899aa;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+  }
+  .tab:hover { background: #1a4080; color: #ccc; }
+  .tab.active {
+    background: #1a1a2e;
+    color: #fff;
+    font-weight: 600;
+  }
+
+  #map {
+    width: 100%;
+    height: calc(100vh - 100px);
+  }
+
+  .day-marker {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    color: #fff;
+    font-weight: 700;
+    font-size: 13px;
+    border: 3px solid #fff;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+    text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+  }
+
+  .leaflet-popup-content-wrapper {
+    border-radius: 10px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+  }
+  .leaflet-popup-content {
+    margin: 12px 16px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.5;
+  }
+  .popup-day {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 2px;
+  }
+  .popup-location {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: #1a1a2e;
+  }
+  .popup-highlights {
+    font-size: 13px;
+    color: #444;
+  }
+
+  .legend {
+    background: rgba(255,255,255,0.95);
+    padding: 10px 14px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    font-size: 12px;
+    color: #333;
+    line-height: 1.8;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .legend-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+    flex-shrink: 0;
+  }
+  .legend-line {
+    width: 24px;
+    height: 3px;
+    flex-shrink: 0;
+    border-radius: 2px;
+  }
+  .legend-line.dashed {
+    background: repeating-linear-gradient(90deg, #e94560 0, #e94560 5px, transparent 5px, transparent 9px);
+  }
+
+  @media (max-width: 600px) {
+    header h1 { font-size: 1rem; }
+    .tab { padding: 8px 12px; font-size: 0.78rem; }
+    #map { height: calc(100vh - 88px); }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Kenya Trip <span>March 2026</span></h1>
+  <div class="tabs">
+    <button class="tab active" data-option="A">A: 10 Days</button>
+    <button class="tab" data-option="B">B: 12 Days</button>
+    <button class="tab" data-option="C">C: 14 Days</button>
+    <button class="tab" data-option="D">D: 10 Days (Coast First)</button>
+  </div>
+</header>
+
+<div id="map"></div>
+
+<script>
+const COLORS = {
+  city:    '#f59e0b',
+  safari:  '#22c55e',
+  coast:   '#3b82f6',
+  travel:  '#94a3b8',
+};
+
+const LOCATIONS = {
+  nairobi:    { lat: -1.2921, lon: 36.8219, name: 'Nairobi' },
+  naivasha:   { lat: -0.7667, lon: 36.3500, name: 'Lake Naivasha' },
+  nakuru:     { lat: -0.3031, lon: 36.0800, name: 'Lake Nakuru' },
+  mara:       { lat: -1.5021, lon: 35.1440, name: 'Masai Mara' },
+  amboseli:   { lat: -2.6527, lon: 37.2606, name: 'Amboseli National Park' },
+  samburu:    { lat:  0.5833, lon: 37.5333, name: 'Samburu National Reserve' },
+  diani:      { lat: -4.3477, lon: 39.5682, name: 'Diani Beach' },
+};
+
+const itineraries = {
+  A: [
+    {
+      day: 1, loc: 'nairobi', type: 'city',
+      highlights: 'Evening arrival at JKIA. Transfer to hotel, overnight in Nairobi. Rest and prepare for the trip ahead.'
+    },
+    {
+      day: 2, loc: 'naivasha', type: 'safari',
+      highlights: 'Crescent Island walking safari among giraffes & zebras. Boat ride on Lake Naivasha (hippos, fish eagles). Optional: Hell\'s Gate National Park cycling through gorges.'
+    },
+    {
+      day: 3, loc: 'mara', type: 'safari',
+      highlights: 'Travel to Masai Mara via Narok. Afternoon game drive — start spotting the Big Five. Sunset over the savanna.'
+    },
+    {
+      day: 4, loc: 'mara', type: 'safari',
+      highlights: 'Full day game drives — morning (6 AM, predator activity, best light) and afternoon (3 PM, elephants at water, sunset). Lions, cheetahs, leopards, buffalo, elephants.'
+    },
+    {
+      day: 5, loc: 'mara', type: 'safari',
+      highlights: 'Morning game drive. Optional hot air balloon safari over the Mara at dawn ($450). Maasai village visit in the afternoon.'
+    },
+    {
+      day: 6, loc: 'nairobi', type: 'city',
+      highlights: 'Fly or drive back to Nairobi. Visit David Sheldrick Elephant Trust (11 AM) and Giraffe Centre. Explore Karen Blixen Museum or Nairobi National Museum.'
+    },
+    {
+      day: 7, loc: 'diani', type: 'coast', flight: true,
+      highlights: 'Morning flight to Diani Beach (1h). Arrive at white sand paradise. Afternoon introductory dive or beach relaxation. Turquoise Indian Ocean, coral reefs.'
+    },
+    {
+      day: 8, loc: 'diani', type: 'coast',
+      highlights: 'Two-tank dive day — explore Diani\'s coral reefs. Expect tropical fish, moray eels, turtles, reef sharks. Water 28–30°C, visibility 15–30m.'
+    },
+    {
+      day: 9, loc: 'diani', type: 'coast',
+      highlights: 'Morning dive or snorkeling trip. Afternoon dhow cruise at sunset. Explore Diani\'s beach restaurants — fresh seafood and Swahili cuisine.'
+    },
+    {
+      day: 10, loc: 'nairobi', type: 'travel', flight: true,
+      highlights: 'Morning flight Diani → Nairobi. Connect to BA evening flight to London Heathrow. Arrive LHR ~06:00 next morning.'
+    },
+  ],
+  B: [
+    {
+      day: 1, loc: 'nairobi', type: 'city',
+      highlights: 'Evening arrival at JKIA. Transfer to hotel, overnight in Nairobi. Rest and prepare for the trip ahead.'
+    },
+    {
+      day: 2, loc: 'amboseli', type: 'safari',
+      highlights: 'Travel to Amboseli National Park. Afternoon game drive with Mt Kilimanjaro as backdrop — iconic photo opportunity. Elephant herds, giraffes, zebras.'
+    },
+    {
+      day: 3, loc: 'amboseli', type: 'safari',
+      highlights: 'Full day game drives. March is calving season — baby elephants, wildebeest calves, and predators hunting. Watch elephants against Kilimanjaro at sunset.'
+    },
+    {
+      day: 4, loc: 'naivasha', type: 'safari',
+      highlights: 'Travel to Lake Naivasha via Nairobi. Crescent Island walking safari — walk among giraffes, zebras, wildebeest with no fences. Optional Hell\'s Gate cycling.'
+    },
+    {
+      day: 5, loc: 'mara', type: 'safari',
+      highlights: 'Travel to Masai Mara via Narok. Afternoon game drive — Big Five territory. Sunset game drive spotting lions and cheetahs.'
+    },
+    {
+      day: 6, loc: 'mara', type: 'safari',
+      highlights: 'Full day game drives — morning (6 AM, best predator activity) and afternoon (3 PM, golden light). The Mara\'s open plains offer Kenya\'s best wildlife density.'
+    },
+    {
+      day: 7, loc: 'mara', type: 'safari',
+      highlights: 'Morning game drive. Optional hot air balloon safari at dawn ($450). Afternoon Maasai village cultural visit. Last evening on the savanna.'
+    },
+    {
+      day: 8, loc: 'nairobi', type: 'city',
+      highlights: 'Fly or drive back to Nairobi. Afternoon: David Sheldrick Elephant Trust (baby elephants), Giraffe Centre, Karen Blixen Museum.'
+    },
+    {
+      day: 9, loc: 'diani', type: 'coast', flight: true,
+      highlights: 'Morning flight to Diani Beach (1h). White sand, turquoise water, coral reef. Afternoon introductory dive or beach relaxation.'
+    },
+    {
+      day: 10, loc: 'diani', type: 'coast',
+      highlights: 'Two-tank dive day. Diani\'s reef system: tropical fish, turtles, moray eels, reef sharks. Water 28–30°C, visibility 15–30m.'
+    },
+    {
+      day: 11, loc: 'diani', type: 'coast',
+      highlights: 'Kisite-Mpunguti Marine Park day trip — dolphins, whale sharks possible. Or second dive day. Dhow sunset cruise. Fresh seafood dinner.'
+    },
+    {
+      day: 12, loc: 'nairobi', type: 'travel', flight: true,
+      highlights: 'Morning flight Diani → Nairobi. Connect to BA evening flight to London Heathrow. Arrive LHR ~06:00 next morning.'
+    },
+  ],
+  C: [
+    {
+      day: 1, loc: 'nairobi', type: 'city',
+      highlights: 'Evening arrival at JKIA. Transfer to hotel, overnight in Nairobi. Rest and prepare for the trip ahead.'
+    },
+    {
+      day: 2, loc: 'samburu', type: 'safari',
+      highlights: 'Travel to Samburu National Reserve (drive 5–6h or fly 1.5h). Afternoon game drive along the Ewaso Ng\'iro River. Arid landscape unlike anywhere else in Kenya.'
+    },
+    {
+      day: 3, loc: 'samburu', type: 'safari',
+      highlights: 'Full day drives. The "Samburu Special Five": Grevy\'s zebra, Somali ostrich, reticulated giraffe, gerenuk, beisa oryx — found nowhere else in Kenya. Leopards, elephants, lions.'
+    },
+    {
+      day: 4, loc: 'nakuru', type: 'safari',
+      highlights: 'Travel south to Lake Nakuru via Nanyuki (5–6h). Overnight at Nakuru. The lake is famous for flamingo congregations and rhino sanctuary.'
+    },
+    {
+      day: 5, loc: 'naivasha', type: 'safari',
+      highlights: 'Morning game drive at Lake Nakuru — black & white rhinos, flamingos, leopards. Drive to Lake Naivasha (1h). Afternoon: Crescent Island walking safari or Hell\'s Gate cycling.'
+    },
+    {
+      day: 6, loc: 'mara', type: 'safari',
+      highlights: 'Travel to Masai Mara via Narok (~5h). Afternoon game drive — the Mara\'s legendary open plains and Big Five.'
+    },
+    {
+      day: 7, loc: 'mara', type: 'safari',
+      highlights: 'Full day game drives — morning (6 AM, predators hunting, magical light) and afternoon (3 PM, elephants, sunset). Kenya\'s richest wildlife concentration.'
+    },
+    {
+      day: 8, loc: 'mara', type: 'safari',
+      highlights: 'Morning game drive. Optional hot air balloon safari ($450). Afternoon drive or Maasai village visit. Last night on the savanna.'
+    },
+    {
+      day: 9, loc: 'nairobi', type: 'city',
+      highlights: 'Fly or drive to Nairobi. Full day: David Sheldrick Trust (11 AM), Giraffe Centre, Karen Blixen Museum, Nairobi National Museum. Dinner at The Carnivore.'
+    },
+    {
+      day: 10, loc: 'amboseli', type: 'safari',
+      highlights: 'Travel to Amboseli (3.5–4h). Afternoon game drive — elephants with Mt Kilimanjaro. March calving season: baby animals and active predators.'
+    },
+    {
+      day: 11, loc: 'nairobi', type: 'travel',
+      highlights: 'Morning game drive at Amboseli. Drive back to Nairobi (~4h). Evening flight to Diani Beach — arrive at the coast.'
+    },
+    {
+      day: 12, loc: 'diani', type: 'coast', flight: true,
+      highlights: 'Two-tank dive day at Diani. Coral reefs, tropical fish, turtles, moray eels. Water 28–30°C, visibility 15–30m. Beach time between dives.'
+    },
+    {
+      day: 13, loc: 'diani', type: 'coast',
+      highlights: 'Kisite-Mpunguti Marine Park day trip (dolphins, whale sharks possible). Or morning dive + afternoon dhow cruise. Sunset seafood dinner.'
+    },
+    {
+      day: 14, loc: 'nairobi', type: 'travel', flight: true,
+      highlights: 'Morning flight Diani → Nairobi. Connect to BA evening flight to London Heathrow. Arrive LHR ~06:00 next morning.'
+    },
+  ],
+  D: [
+    {
+      day: 1, loc: 'nairobi', type: 'city',
+      highlights: 'Evening arrival at JKIA. Transfer to hotel, overnight in Nairobi. Rest and recover from the flight — no diving for 12–24 hrs after long-haul travel.'
+    },
+    {
+      day: 2, loc: 'diani', type: 'coast', flight: true,
+      highlights: 'Morning flight to Diani Beach (1h). Settle in, meet dive centre. Afternoon: pool/confined water session (PADI course) or beach relaxation. Earliest dive conditions of the trip.'
+    },
+    {
+      day: 3, loc: 'diani', type: 'coast',
+      highlights: 'Diving day — PADI open water dives or fun dives (2-tank morning trip). Water 28–30°C, visibility 20–30m. Manta rays possible (Jan–Mar season). Afternoon beach.'
+    },
+    {
+      day: 4, loc: 'diani', type: 'coast',
+      highlights: 'Last dive day — morning dives only (need 18+ hrs before flying). Afternoon: dhow sunset cruise, Diani beach restaurants, fresh seafood and Swahili cuisine.'
+    },
+    {
+      day: 5, loc: 'nairobi', type: 'city', flight: true,
+      highlights: 'Morning flight Diani → Nairobi (18+ hrs after last dive — safe to fly). Nairobi sightseeing: David Sheldrick Elephant Trust (11 AM), Giraffe Centre. Karen Blixen Museum.'
+    },
+    {
+      day: 6, loc: 'naivasha', type: 'safari',
+      highlights: 'Drive to Lake Naivasha (1.5h). Crescent Island walking safari — walk among giraffes, zebras, wildebeest. Boat ride (hippos, fish eagles). Optional: Hell\'s Gate cycling through gorges.'
+    },
+    {
+      day: 7, loc: 'mara', type: 'safari',
+      highlights: 'Travel to Masai Mara via Narok (~5h). Afternoon game drive — start spotting the Big Five. Sunset over the savanna.'
+    },
+    {
+      day: 8, loc: 'mara', type: 'safari',
+      highlights: 'Full day game drives — morning (6 AM, predator activity, best light) and afternoon (3 PM, elephants at water, sunset). Lions, cheetahs, leopards, buffalo, elephants.'
+    },
+    {
+      day: 9, loc: 'mara', type: 'safari',
+      highlights: 'Morning game drive. Optional hot air balloon safari over the Mara at dawn ($450). Maasai village visit in the afternoon. Last night on the savanna.'
+    },
+    {
+      day: 10, loc: 'nairobi', type: 'travel', flight: true,
+      highlights: 'Fly or drive to Nairobi. Connect to BA evening flight to London Heathrow. Arrive LHR ~06:00 next morning. Trip ends on a safari high.'
+    },
+  ],
+};
+
+// --- Map setup ---
+const map = L.map('map', {
+  center: [-1.0, 37.5],
+  zoom: 7,
+  zoomControl: true,
+});
+
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+  maxZoom: 18,
+}).addTo(map);
+
+// Legend
+const legend = L.control({ position: 'bottomright' });
+legend.onAdd = function () {
+  const div = L.DomUtil.create('div', 'legend');
+  div.innerHTML = `
+    <div class="legend-item"><div class="legend-dot" style="background:${COLORS.city}"></div> City / Nairobi</div>
+    <div class="legend-item"><div class="legend-dot" style="background:${COLORS.safari}"></div> Safari / National Park</div>
+    <div class="legend-item"><div class="legend-dot" style="background:${COLORS.coast}"></div> Coast / Beach / Diving</div>
+    <div class="legend-item"><div class="legend-dot" style="background:${COLORS.travel}"></div> Travel Day</div>
+    <div class="legend-item"><div class="legend-line" style="background:${COLORS.safari}"></div> Road / Drive</div>
+    <div class="legend-item"><div class="legend-line dashed"></div> Flight</div>
+  `;
+  return div;
+};
+legend.addTo(map);
+
+let layerGroup = L.layerGroup().addTo(map);
+
+function createMarkerIcon(day, type) {
+  const color = COLORS[type] || COLORS.travel;
+  return L.divIcon({
+    className: '',
+    html: `<div class="day-marker" style="background:${color}">${day}</div>`,
+    iconSize: [32, 32],
+    iconAnchor: [16, 16],
+    popupAnchor: [0, -20],
+  });
+}
+
+function renderItinerary(option) {
+  layerGroup.clearLayers();
+
+  const stops = itineraries[option];
+  const points = [];
+  const segments = [];
+
+  // Group consecutive days at the same location
+  const groups = [];
+  let current = null;
+  stops.forEach((stop) => {
+    const loc = LOCATIONS[stop.loc];
+    if (current && current.loc === stop.loc) {
+      current.days.push(stop);
+    } else {
+      current = { loc: stop.loc, days: [stop], lat: loc.lat, lon: loc.lon };
+      groups.push(current);
+    }
+  });
+
+  // Build route segments
+  for (let i = 0; i < stops.length; i++) {
+    const loc = LOCATIONS[stops[i].loc];
+    points.push([loc.lat, loc.lon]);
+  }
+
+  // Draw route lines between consecutive unique locations
+  let prevLoc = null;
+  stops.forEach((stop, i) => {
+    const loc = LOCATIONS[stop.loc];
+    if (prevLoc && stop.loc !== prevLoc.locKey) {
+      const isFlight = stop.flight ||
+        (stop.loc === 'diani' && prevLoc.locKey !== 'diani') ||
+        (prevLoc.locKey === 'diani' && stop.loc !== 'diani') ||
+        (stop.loc === 'samburu' && prevLoc.locKey === 'nairobi' && stops.some(s => s.loc === 'samburu' && s.flight));
+
+      const line = L.polyline(
+        [[prevLoc.lat, prevLoc.lon], [loc.lat, loc.lon]],
+        {
+          color: isFlight ? '#e94560' : COLORS.safari,
+          weight: isFlight ? 2.5 : 3.5,
+          opacity: 0.7,
+          dashArray: isFlight ? '8, 8' : null,
+        }
+      );
+      layerGroup.addLayer(line);
+    }
+    prevLoc = { locKey: stop.loc, lat: loc.lat, lon: loc.lon };
+  });
+
+  // Count how many times each location appears (for offsetting overlapping markers)
+  const locCounts = {};
+  const locIndex = {};
+  groups.forEach((group) => {
+    locCounts[group.loc] = (locCounts[group.loc] || 0) + 1;
+  });
+
+  // Place markers — one per location group, offset duplicates so they don't overlap
+  groups.forEach((group) => {
+    const firstDay = group.days[0];
+    const lastDay = group.days[group.days.length - 1];
+    const dayLabel = group.days.length === 1
+      ? `Day ${firstDay.day}`
+      : `Days ${firstDay.day}–${lastDay.day}`;
+    const markerLabel = group.days.length === 1
+      ? `${firstDay.day}`
+      : `${firstDay.day}–${lastDay.day}`;
+
+    // Calculate offset for locations that appear multiple times
+    let offsetLat = 0;
+    let offsetLon = 0;
+    const total = locCounts[group.loc];
+    if (total > 1) {
+      const idx = locIndex[group.loc] || 0;
+      locIndex[group.loc] = idx + 1;
+      const OFFSET = 0.06; // ~6.5 km — enough to separate markers visually
+      const angle = (idx / total) * 2 * Math.PI - Math.PI / 2; // start from top
+      offsetLat = OFFSET * Math.cos(angle);
+      offsetLon = OFFSET * Math.sin(angle);
+    }
+
+    const markerLat = group.lat + offsetLat;
+    const markerLon = group.lon + offsetLon;
+
+    const dayColor = COLORS[firstDay.type] || COLORS.travel;
+    const icon = L.divIcon({
+      className: '',
+      html: `<div class="day-marker" style="background:${dayColor};${group.days.length > 1 ? 'width:auto;min-width:32px;padding:0 8px;border-radius:16px;font-size:12px;' : ''}">${markerLabel}</div>`,
+      iconSize: group.days.length > 1 ? [null, 32] : [32, 32],
+      iconAnchor: group.days.length > 1 ? [28, 16] : [16, 16],
+      popupAnchor: [0, -20],
+    });
+
+    let popupHtml = `<div class="popup-day" style="color:${dayColor}">${dayLabel}</div>`;
+    popupHtml += `<div class="popup-location">${LOCATIONS[group.loc].name}</div>`;
+    popupHtml += `<div class="popup-highlights">`;
+    group.days.forEach((d) => {
+      if (group.days.length > 1) {
+        popupHtml += `<strong>Day ${d.day}:</strong> ${d.highlights}<br><br>`;
+      } else {
+        popupHtml += d.highlights;
+      }
+    });
+    popupHtml += `</div>`;
+
+    const marker = L.marker([markerLat, markerLon], { icon })
+      .bindPopup(popupHtml, { maxWidth: 320 });
+    layerGroup.addLayer(marker);
+  });
+
+  // Fit map bounds to all points
+  const uniquePoints = groups.map(g => [g.lat, g.lon]);
+  if (uniquePoints.length > 0) {
+    map.fitBounds(uniquePoints, { padding: [50, 50] });
+  }
+}
+
+// Tab switching
+document.querySelectorAll('.tab').forEach((tab) => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    renderItinerary(tab.dataset.option);
+  });
+});
+
+// Initial render
+renderItinerary('A');
+</script>
+</body>
+</html>
